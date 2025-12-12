@@ -1,0 +1,3036 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interaktives Lernmaterial zu den Grundlagen der Selbstständigkeit und des Rechnungswesens">
+    <title>Grundlagen Selbstständigkeit & Rechnungswesen</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='15' fill='%231a365d'/%3E%3Cpath d='M25 70V30h10v40H25zm20 0V45h10v25H45zm20 0V35h10v35H65z' fill='%2338a169'/%3E%3C/svg%3E">
+    <style>
+        /* ==================== CSS VARIABLES ==================== */
+        :root {
+            --primary: #1a365d;
+            --secondary: #2c5282;
+            --accent: #38a169;
+            --warning: #dd6b20;
+            --error: #e53e3e;
+            --background: #f7fafc;
+            --card: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        /* ==================== RESET & BASE ==================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--background);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--primary);
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+        h4 { font-size: 1.25rem; }
+
+        p { margin-bottom: 1rem; }
+
+        a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover { color: var(--accent); }
+
+        code, .mono {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #edf2f7;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        /* ==================== HEADER ==================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav-desktop {
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            .nav-desktop {
+                display: flex;
+                gap: 0.25rem;
+            }
+
+            .nav-desktop a {
+                padding: 0.5rem 0.75rem;
+                border-radius: var(--radius-sm);
+                font-size: 0.85rem;
+                color: var(--text);
+                white-space: nowrap;
+            }
+
+            .nav-desktop a:hover,
+            .nav-desktop a.active {
+                background: var(--primary);
+                color: white;
+            }
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .hamburger { display: none; }
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Mobile Navigation */
+        .nav-mobile {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 999;
+            padding: 1rem;
+            transform: translateX(-100%);
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .nav-mobile.active {
+            transform: translateX(0);
+        }
+
+        .nav-mobile a {
+            display: block;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: var(--text);
+        }
+
+        .nav-mobile a:hover {
+            background: var(--background);
+            color: var(--primary);
+        }
+
+        /* ==================== SIDEBAR ==================== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            background: white;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            box-shadow: var(--shadow-lg);
+            padding: 0.5rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.25rem;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 1280px) {
+            .sidebar { display: flex; }
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%) translateY(-50%);
+        }
+
+        .sidebar a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            color: var(--text-light);
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .sidebar a::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 50px;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .sidebar a:hover::after {
+            opacity: 1;
+        }
+
+        .sidebar-toggle {
+            position: fixed;
+            left: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 101;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 24px;
+            height: 40px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            cursor: pointer;
+            display: none;
+        }
+
+        @media (min-width: 1280px) {
+            .sidebar-toggle { display: block; }
+        }
+
+        /* ==================== HERO ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 1.5rem 4rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: white;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #a0d8ef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: var(--radius);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2f855a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        @media (min-width: 1280px) {
+            main {
+                margin-left: 80px;
+                max-width: calc(1200px + 80px);
+            }
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* ==================== CARDS ==================== */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .card-grid-4 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--background);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .card-icon.blue { background: #ebf8ff; color: var(--secondary); }
+        .card-icon.green { background: #f0fff4; color: var(--accent); }
+        .card-icon.orange { background: #fffaf0; color: var(--warning); }
+        .card-icon.red { background: #fff5f5; color: var(--error); }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-primary { background: var(--primary); color: white; }
+        .badge-green { background: var(--accent); color: white; }
+        .badge-orange { background: var(--warning); color: white; }
+        .badge-red { background: var(--error); color: white; }
+
+        /* ==================== PILLARS (Sektion 1) ==================== */
+        .pillars {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .pillars {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .pillar {
+            position: relative;
+            padding-top: 1rem;
+        }
+
+        .pillar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--pillar-color), transparent);
+            z-index: -1;
+        }
+
+        .pillar-card {
+            --pillar-color: var(--primary);
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--pillar-color);
+        }
+
+        .pillar-card.green { --pillar-color: var(--accent); }
+        .pillar-card.orange { --pillar-color: var(--warning); }
+
+        .pillar-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--pillar-color), color-mix(in srgb, var(--pillar-color) 70%, white));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -3.5rem auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .pillar h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--pillar-color);
+        }
+
+        .check-list {
+            list-style: none;
+        }
+
+        .check-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .check-list li:last-child {
+            border-bottom: none;
+        }
+
+        .check-list .icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .check-list .subtext {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        .checklist-interactive {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--background);
+            border-radius: var(--radius);
+        }
+
+        .checklist-interactive h4 {
+            margin-bottom: 1rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            cursor: pointer;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent);
+        }
+
+        .checklist-progress {
+            margin-top: 1rem;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .checklist-progress-bar {
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        /* ==================== KAUFMANNSARTEN (Sektion 2) ==================== */
+        .merchant-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .merchant-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+        }
+
+        .merchant-card.green { border-left-color: var(--accent); }
+        .merchant-card.orange { border-left-color: var(--warning); }
+        .merchant-card.light-blue { border-left-color: #4299e1; }
+
+        .merchant-header {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .merchant-header:hover {
+            background: var(--background);
+        }
+
+        .merchant-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .merchant-header h3 {
+            margin: 0;
+        }
+
+        .merchant-content {
+            padding: 0 1.5rem 1.5rem;
+            display: none;
+        }
+
+        .merchant-content.active {
+            display: block;
+        }
+
+        .definition-box {
+            background: var(--background);
+            padding: 1.25rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 1.5rem;
+            border-left: 3px solid var(--secondary);
+            font-style: italic;
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .criteria-item {
+            background: var(--background);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .criteria-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #ebf8ff, #e6fffa);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .expand-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .expand-btn.active {
+            transform: rotate(180deg);
+        }
+
+        /* ==================== COMPARISON TABLE ==================== */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--background);
+        }
+
+        tbody tr:hover {
+            background: #e2e8f0;
+        }
+
+        /* ==================== HANDELSREGISTER (Sektion 3) ==================== */
+        .register-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 0;
+        }
+
+        .register-tab {
+            flex: 1;
+            padding: 1.5rem;
+            background: #e2e8f0;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .register-tab.active {
+            background: white;
+            color: var(--primary);
+        }
+
+        .register-tab.hra { border-top: 4px solid var(--accent); }
+        .register-tab.hrb { border-top: 4px solid var(--secondary); }
+
+        .register-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .register-content.active {
+            display: block;
+        }
+
+        .register-list {
+            list-style: none;
+        }
+
+        .register-list li {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: var(--background);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .register-list li .icon {
+            font-size: 1.5rem;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .fact-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .fact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .fact-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* ==================== PUBLIZITÄT (Sektion 4) ==================== */
+        .publicity-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .publicity-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .publicity-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .publicity-card.negative {
+            border-top: 5px solid var(--error);
+        }
+
+        .publicity-card.positive {
+            border-top: 5px solid var(--accent);
+        }
+
+        .publicity-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .publicity-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .publicity-icon.negative {
+            background: #fed7d7;
+            color: var(--error);
+        }
+
+        .publicity-icon.positive {
+            background: #c6f6d5;
+            color: var(--accent);
+        }
+
+        .main-statement {
+            background: var(--background);
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .scenario-box {
+            background: linear-gradient(135deg, #fefcbf, #faf089);
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            margin: 1.5rem 0;
+        }
+
+        .scenario-box h4 {
+            color: var(--warning);
+            margin-bottom: 1rem;
+        }
+
+        .scenario-figures {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .figure {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .figure-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .speech-bubble {
+            background: white;
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            position: relative;
+        }
+
+        .result-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* ==================== INVENTUR (Sektion 5) ==================== */
+        .inventur-hero {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 3rem;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .inventur-hero h3 {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .inventur-icons {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+        }
+
+        .inventur-icon-item {
+            text-align: center;
+        }
+
+        .inventur-icon-item .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .timeline-item {
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .timeline-item::after {
+            content: '→';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-item.highlight {
+            background: var(--accent);
+            color: white;
+            border-radius: var(--radius-sm);
+        }
+
+        .inventur-types {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .inventur-types {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .inventur-types {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .inventur-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+        }
+
+        .inventur-card.green { border-top-color: var(--accent); }
+        .inventur-card.orange { border-top-color: var(--warning); }
+        .inventur-card.purple { border-top-color: #805ad5; }
+
+        .inventur-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .methods-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .methods-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ==================== INVENTAR (Sektion 6) ==================== */
+        .inventar-document {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .inventar-header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .inventar-header h3 {
+            color: white;
+            margin: 0;
+        }
+
+        .inventar-section {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .inventar-section:last-child {
+            border-bottom: none;
+        }
+
+        .inventar-section.vermoegen {
+            border-left: 5px solid var(--accent);
+        }
+
+        .inventar-section.schulden {
+            border-left: 5px solid var(--error);
+        }
+
+        .inventar-section.reinvermoegen {
+            border-left: 5px solid var(--secondary);
+            background: #ebf8ff;
+        }
+
+        .inventar-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .inventar-group {
+            margin: 1rem 0 1rem 1.5rem;
+        }
+
+        .inventar-group h5 {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .inventar-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px dotted #e2e8f0;
+        }
+
+        .inventar-item:last-child {
+            border-bottom: none;
+        }
+
+        .inventar-value {
+            font-family: 'Consolas', monospace;
+            font-weight: 600;
+        }
+
+        .inventar-sum {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--background);
+            border-radius: var(--radius-sm);
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .inventar-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-top: 3px double var(--primary);
+        }
+
+        .calculation {
+            font-family: 'Consolas', monospace;
+            background: var(--background);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .calculation-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+        }
+
+        .calculation-result {
+            border-top: 2px solid var(--primary);
+            font-weight: 700;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+        }
+
+        /* ==================== BILANZ (Sektion 7) ==================== */
+        .comparison-box {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .bilanz-container {
+            display: grid;
+            gap: 0;
+            margin: 2rem 0;
+        }
+
+        @media (min-width: 768px) {
+            .bilanz-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .bilanz-title {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .bilanz-side {
+            padding: 1.5rem;
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        .bilanz-side.aktiva {
+            border-left: 5px solid var(--secondary);
+        }
+
+        .bilanz-side.passiva {
+            border-left: 5px solid var(--accent);
+        }
+
+        .bilanz-side h4 {
+            text-align: center;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--background);
+        }
+
+        .bilanz-side h4 small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .bilanz-category {
+            margin: 1rem 0;
+        }
+
+        .bilanz-category h5 {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .bilanz-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            font-size: 0.95rem;
+        }
+
+        .bilanz-sum {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            margin-top: 1rem;
+            background: var(--background);
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .equation-box {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .equation-box .equation {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .equation-box .equation-detail {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .balance-animation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .scale {
+            font-size: 3rem;
+            animation: balanceScale 2s ease-in-out infinite;
+        }
+
+        @keyframes balanceScale {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* ==================== AKTIVA/PASSIVA TREE (Sektion 8 & 9) ==================== */
+        .tree-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .tree-root {
+            text-align: center;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .tree-branches {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .tree-branches {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .tree-branch {
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .tree-branch.blue {
+            background: linear-gradient(135deg, #ebf8ff, #bee3f8);
+            border: 2px solid var(--secondary);
+        }
+
+        .tree-branch.light-blue {
+            background: linear-gradient(135deg, #e6fffa, #b2f5ea);
+            border: 2px solid #38b2ac;
+        }
+
+        .tree-branch.green {
+            background: linear-gradient(135deg, #f0fff4, #c6f6d5);
+            border: 2px solid var(--accent);
+        }
+
+        .tree-branch.orange {
+            background: linear-gradient(135deg, #fffaf0, #feebc8);
+            border: 2px solid var(--warning);
+        }
+
+        .tree-branch h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .tree-tooltip {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .tree-items {
+            list-style: none;
+        }
+
+        .tree-items li {
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: white;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tree-items li:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow);
+        }
+
+        .tree-items li .icon {
+            font-size: 1.25rem;
+        }
+
+        .tree-examples {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        .liquidity-arrow {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            .liquidity-arrow {
+                display: block;
+            }
+        }
+
+        /* ==================== BUCHUNGSSÄTZE (Sektion 10) ==================== */
+        .booking-hero {
+            background: white;
+            border-radius: var(--radius);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .t-accounts-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .t-account-hero {
+            width: 150px;
+            height: 100px;
+            position: relative;
+        }
+
+        .t-account-hero::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: currentColor;
+        }
+
+        .t-account-hero::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            bottom: 0;
+            width: 3px;
+            background: currentColor;
+        }
+
+        .t-account-hero.soll {
+            color: var(--secondary);
+        }
+
+        .t-account-hero.haben {
+            color: var(--accent);
+        }
+
+        .t-account-hero span {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .connector {
+            font-size: 2rem;
+            color: var(--text-light);
+        }
+
+        .formula-big {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1.5rem 0;
+        }
+
+        .formula-big span {
+            color: var(--secondary);
+        }
+
+        .formula-big span:last-child {
+            color: var(--accent);
+        }
+
+        .booking-rules {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .booking-rules {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .booking-rules {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .rule-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .rule-card.blue { border-top: 4px solid var(--secondary); }
+        .rule-card.green { border-top: 4px solid var(--accent); }
+        .rule-card.red { border-top: 4px solid var(--error); }
+        .rule-card.gold { border-top: 4px solid #d69e2e; }
+
+        .rule-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin: 0 auto 1rem;
+        }
+
+        .rule-card.blue .rule-icon { background: #ebf8ff; }
+        .rule-card.green .rule-icon { background: #f0fff4; }
+        .rule-card.red .rule-icon { background: #fff5f5; }
+        .rule-card.gold .rule-icon { background: #fffff0; }
+
+        .rule-formula {
+            background: var(--background);
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            margin: 1rem 0;
+            font-family: 'Consolas', monospace;
+        }
+
+        .memo-box {
+            background: linear-gradient(135deg, #faf089, #f6e05e);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .memo-box p {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        /* ==================== BESTANDSKONTEN (Sektion 11) ==================== */
+        .accounts-comparison {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .accounts-comparison {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .account-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .account-card.aktiv {
+            border: 3px solid var(--secondary);
+        }
+
+        .account-card.passiv {
+            border: 3px solid var(--accent);
+        }
+
+        .t-account {
+            margin: 1.5rem 0;
+            border: 2px solid var(--text);
+        }
+
+        .t-account-header {
+            text-align: center;
+            padding: 0.75rem;
+            background: var(--background);
+            font-weight: 600;
+            border-bottom: 2px solid var(--text);
+        }
+
+        .t-account-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .t-account-side {
+            padding: 1rem;
+        }
+
+        .t-account-side:first-child {
+            border-right: 2px solid var(--text);
+        }
+
+        .t-account-side h5 {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .t-account-entries {
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        .t-account-entries li {
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            background: var(--background);
+            border-radius: 4px;
+        }
+
+        .account-legend {
+            margin: 1.5rem 0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+        }
+
+        .legend-item .icon {
+            font-size: 1.25rem;
+        }
+
+        .account-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .account-examples span {
+            background: var(--background);
+            padding: 0.5rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .merksatz {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* ==================== BUCHUNGSARTEN (Sektion 12) ==================== */
+        .booking-types-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .booking-types-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .booking-type-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+        }
+
+        .booking-type-card.aktivtausch::before { background: var(--secondary); }
+        .booking-type-card.passivtausch::before { background: var(--accent); }
+        .booking-type-card.verlaengerung::before { background: var(--warning); }
+        .booking-type-card.verkuerzung::before { background: var(--error); }
+
+        .booking-type-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .booking-type-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .aktivtausch .booking-type-icon { background: #ebf8ff; color: var(--secondary); }
+        .passivtausch .booking-type-icon { background: #f0fff4; color: var(--accent); }
+        .verlaengerung .booking-type-icon { background: #fffaf0; color: var(--warning); }
+        .verkuerzung .booking-type-icon { background: #fff5f5; color: var(--error); }
+
+        .mini-bilanz {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin: 1rem 0;
+            background: var(--text);
+            padding: 4px;
+            border-radius: var(--radius-sm);
+        }
+
+        .mini-bilanz-side {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .mini-bilanz-side.aktiv { background: #ebf8ff; }
+        .mini-bilanz-side.passiv { background: #f0fff4; }
+
+        .bilanzsumme-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .bilanzsumme-badge.unchanged { background: #e2e8f0; color: var(--text); }
+        .bilanzsumme-badge.up { background: #c6f6d5; color: #276749; }
+        .bilanzsumme-badge.down { background: #fed7d7; color: #c53030; }
+
+        .booking-example {
+            background: var(--background);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            margin-top: 1rem;
+        }
+
+        .booking-example h5 {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-entry {
+            font-family: 'Consolas', monospace;
+            background: white;
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+
+        /* ==================== ERFOLGSKONTEN (Sektion 13) ==================== */
+        .erfolg-intro {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .ek-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .ek-center {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .ek-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ek-arrow.aufwand { color: var(--error); }
+        .ek-arrow.ertrag { color: var(--accent); }
+
+        .ek-arrow .arrow {
+            font-size: 2rem;
+        }
+
+        .erfolg-columns {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .erfolg-columns {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .erfolg-column {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .erfolg-column.aufwand {
+            border-top: 5px solid var(--error);
+        }
+
+        .erfolg-column.ertrag {
+            border-top: 5px solid var(--accent);
+        }
+
+        .erfolg-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .erfolg-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .aufwand .erfolg-icon { background: #fff5f5; color: var(--error); }
+        .ertrag .erfolg-icon { background: #f0fff4; color: var(--accent); }
+
+        .regel-box {
+            background: var(--background);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .aufwand .regel-box { border: 2px solid var(--error); }
+        .ertrag .regel-box { border: 2px solid var(--accent); }
+
+        .erfolg-examples {
+            list-style: none;
+        }
+
+        .erfolg-examples li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: var(--background);
+            border-radius: var(--radius-sm);
+        }
+
+        .erfolg-examples li .icon {
+            font-size: 1.25rem;
+        }
+
+        .abschluss-flow {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .flow-box {
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .flow-box.aufwand { background: #fed7d7; color: #c53030; }
+        .flow-box.ertrag { background: #c6f6d5; color: #276749; }
+        .flow-box.guv { background: #faf089; color: #744210; }
+        .flow-box.ek { background: #bee3f8; color: #2c5282; }
+
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+
+        /* ==================== PRAXISBEISPIELE (Sektion 14) ==================== */
+        .category-section {
+            margin: 2rem 0;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+        }
+
+        .category-header.blue { background: #ebf8ff; }
+        .category-header.red { background: #fff5f5; }
+        .category-header.green { background: #f0fff4; }
+
+        .category-header h4 {
+            margin: 0;
+        }
+
+        .buchung-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .buchung-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .buchung-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .buchung-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .buchung-table tr:hover {
+            background: var(--background);
+        }
+
+        .buchung-table .mono {
+            font-size: 0.9rem;
+        }
+
+        .helper-box {
+            background: linear-gradient(135deg, #faf089, #f6e05e);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .helper-box h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .steps-list {
+            list-style: none;
+            counter-reset: steps;
+        }
+
+        .steps-list li {
+            counter-increment: steps;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: white;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .steps-list li::before {
+            content: counter(steps);
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .analysis-example {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .analysis-example h5 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .analysis-step {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #e2e8f0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .analysis-step:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            background: var(--background);
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+
+        .quiz-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .quiz-section h4 {
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .quiz-form {
+                grid-template-columns: 2fr 1fr 1fr 1fr auto;
+                align-items: end;
+            }
+        }
+
+        .quiz-form label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-form select,
+        .quiz-form input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+        }
+
+        .quiz-form select:focus,
+        .quiz-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            display: none;
+        }
+
+        .quiz-feedback.correct {
+            display: block;
+            background: #c6f6d5;
+            color: #276749;
+        }
+
+        .quiz-feedback.incorrect {
+            display: block;
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        /* ==================== KREISLAUF (Sektion 15) ==================== */
+        .kreislauf-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .kreislauf-wheel {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 1;
+            margin: 2rem 0;
+        }
+
+        .kreislauf-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            z-index: 10;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .kreislauf-center .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .station {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .station:hover {
+            transform: scale(1.1);
+            z-index: 20;
+        }
+
+        .station .icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .station.s1 { top: 5%; left: 50%; transform: translateX(-50%); background: #bee3f8; }
+        .station.s2 { top: 15%; right: 10%; background: #b2f5ea; }
+        .station.s3 { top: 40%; right: 2%; background: #c6f6d5; }
+        .station.s4 { bottom: 35%; right: 10%; background: #faf089; }
+        .station.s5 { bottom: 10%; left: 50%; transform: translateX(-50%); background: #fed7d7; width: 120px; }
+        .station.s6 { bottom: 35%; left: 10%; background: #fbd38d; }
+        .station.s7 { top: 40%; left: 2%; background: #feb2b2; }
+        .station.s8 { top: 15%; left: 10%; background: #e9d8fd; }
+
+        .station.active {
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 20px rgba(26, 54, 93, 0.3);
+        }
+
+        .station-detail {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .station-detail h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .abschluss-diagrams {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .abschluss-diagrams {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .abschluss-diagram {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .abschluss-diagram h5 {
+            text-align: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--background);
+        }
+
+        .diagram-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .diagram-box {
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .diagram-box.source { background: #e2e8f0; }
+        .diagram-box.target { background: #c6f6d5; }
+
+        .diagram-arrow {
+            color: var(--text-light);
+        }
+
+        .buchungssatz-small {
+            font-size: 0.75rem;
+            font-family: 'Consolas', monospace;
+            color: var(--text-light);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        .footer-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .footer-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ==================== PRINT STYLES ==================== */
+        @media print {
+            .header,
+            .sidebar,
+            .sidebar-toggle,
+            .back-to-top,
+            .nav-mobile,
+            .hamburger,
+            .scroll-indicator,
+            .quiz-section,
+            .checklist-interactive,
+            .expand-btn,
+            footer {
+                display: none !important;
+            }
+
+            body {
+                font-size: 11pt;
+                line-height: 1.5;
+                color: black;
+                background: white;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 2rem;
+                background: white;
+                color: black;
+            }
+
+            .hero h1 {
+                color: black;
+                -webkit-text-fill-color: black;
+            }
+
+            section {
+                page-break-inside: avoid;
+                padding: 1rem 0;
+            }
+
+            .card,
+            .pillar-card,
+            .merchant-card,
+            .publicity-card,
+            .inventur-card,
+            .booking-type-card,
+            .erfolg-column,
+            .account-card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                break-inside: avoid;
+            }
+
+            .merchant-content {
+                display: block !important;
+            }
+
+            table {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+
+            a {
+                color: black;
+                text-decoration: underline;
+            }
+        }
+
+        /* ==================== ACCESSIBILITY ==================== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" role="banner">
+        <div class="header-content">
+            <a href="#hero" class="logo">
+                <div class="logo-icon">📊</div>
+                <span class="logo-text">Rechnungswesen Grundlagen</span>
+            </a>
+            
+            <nav class="nav-desktop" role="navigation" aria-label="Hauptnavigation">
+                <a href="#voraussetzungen">Voraussetzungen</a>
+                <a href="#kaufmannsarten">Kaufmann</a>
+                <a href="#handelsregister">HR</a>
+                <a href="#wirkungen">Wirkungen</a>
+                <a href="#inventur">Inventur</a>
+                <a href="#inventar">Inventar</a>
+                <a href="#bilanz">Bilanz</a>
+                <a href="#aktiva">Aktiva</a>
+                <a href="#passiva">Passiva</a>
+                <a href="#buchungssaetze">Buchung</a>
+                <a href="#bestandskonten">Konten</a>
+                <a href="#buchungsarten">Arten</a>
+                <a href="#erfolgskonten">Erfolg</a>
+                <a href="#praxis">Praxis</a>
+                <a href="#kreislauf">Kreislauf</a>
+            </nav>
+
+            <button class="hamburger" aria-label="Menü öffnen" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <nav class="nav-mobile" role="navigation" aria-label="Mobile Navigation">
+        <a href="#voraussetzungen">1. Unternehmensvoraussetzungen</a>
+        <a href="#kaufmannsarten">2. Kaufmannsarten</a>
+        <a href="#handelsregister">3. Handelsregister</a>
+        <a href="#wirkungen">4. HR-Wirkungen</a>
+        <a href="#inventur">5. Inventur</a>
+        <a href="#inventar">6. Inventar</a>
+        <a href="#bilanz">7. Bilanz</a>
+        <a href="#aktiva">8. Aktiva</a>
+        <a href="#passiva">9. Passiva</a>
+        <a href="#buchungssaetze">10. Buchungssätze</a>
+        <a href="#bestandskonten">11. Bestandskonten</a>
+        <a href="#buchungsarten">12. Buchungsarten</a>
+        <a href="#erfolgskonten">13. Erfolgskonten</a>
+        <a href="#praxis">14. Praxisbeispiele</a>
+        <a href="#kreislauf">15. Kreislauf</a>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" role="navigation" aria-label="Schnellnavigation">
+        <a href="#voraussetzungen" data-tooltip="Voraussetzungen">🚀</a>
+        <a href="#kaufmannsarten" data-tooltip="Kaufmannsarten">👔</a>
+        <a href="#handelsregister" data-tooltip="Handelsregister">📋</a>
+        <a href="#wirkungen" data-tooltip="HR-Wirkungen">⚖️</a>
+        <a href="#inventur" data-tooltip="Inventur">📦</a>
+        <a href="#inventar" data-tooltip="Inventar">📄</a>
+        <a href="#bilanz" data-tooltip="Bilanz">⚖️</a>
+        <a href="#aktiva" data-tooltip="Aktiva">🏢</a>
+        <a href="#passiva" data-tooltip="Passiva">💰</a>
+        <a href="#buchungssaetze" data-tooltip="Buchungssätze">✍️</a>
+        <a href="#bestandskonten" data-tooltip="Bestandskonten">📊</a>
+        <a href="#buchungsarten" data-tooltip="Buchungsarten">🔄</a>
+        <a href="#erfolgskonten" data-tooltip="Erfolgskonten">📈</a>
+        <a href="#praxis" data-tooltip="Praxis">🔧</a>
+        <a href="#kreislauf" data-tooltip="Kreislauf">🔁</a>
+    </aside>
+
+    <button class="sidebar-toggle" aria-label="Sidebar ein-/ausblenden">‹</button>
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Grundlagen der Selbstständigkeit & Rechnungswesen</h1>
+            <p class="hero-subtitle">
+                Umfassendes interaktives Lernmaterial für angehende Kaufleute und Unternehmer. 
+                Von den rechtlichen Voraussetzungen bis zum kompletten Buchungskreislauf.
+            </p>
+            
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <strong>15</strong>
+                    Themen
+                </div>
+                <div class="stat-box">
+                    <strong>50+</strong>
+                    Infografiken
+                </div>
+                <div class="stat-box">
+                    <strong>∞</strong>
+                    Interaktive Übungen
+                </div>
+            </div>
+
+            <a href="#voraussetzungen" class="btn btn-primary">
+                🚀 Jetzt starten
+            </a>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>↓</span>
+        </div>
+    </section>
+
+    <main>
+        <!-- SEKTION 1: UNTERNEHMENSVORAUSSETZUNGEN -->
+        <section id="voraussetzungen">
+            <div class="section-header">
+                <div class="section-icon">🚀</div>
+                <h2>Unternehmensvoraussetzungen</h2>
+                <p class="section-subtitle">Die drei Säulen für den Start in die Selbstständigkeit</p>
+            </div>
+
+            <div class="pillars">
+                <!-- Persönliche Voraussetzungen -->
+                <div class="pillar">
+                    <div class="pillar-card">
+                        <div class="pillar-icon">🧠</div>
+                        <h3>Persönliche Voraussetzungen</h3>
+                        <ul class="check-list">
+                            <li>
+                                <span class="icon">🎓</span>
+                                <div>
+                                    <strong>Fachliche Qualifikation</strong>
+                                    <p class="subtext">Ausbildung, Studium, Meisterbrief</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="icon">📊</span>
+                                <div>
+                                    <strong>Kaufmännische Kenntnisse</strong>
+                                    <p class="subtext">Buchhaltung, Kalkulation, Marketing</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="icon">💪</span>
+                                <div>
+                                    <strong>Persönliche Eigenschaften</strong>
+                                    <p class="subtext">Risikobereitschaft, Belastbarkeit, Entscheidungsfähigkeit</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Rechtliche Voraussetzungen -->
+                <div class="pillar">
+                    <div class="pillar-card green">
+                        <div class="pillar-icon">⚖️</div>
+                        <h3>Rechtliche Voraussetzungen</h3>
+                        <ul class="check-list">
+                            <li>
+                                <span class="icon">☑️</span>
+                                <div>
+                                    <strong>Gewerbeanmeldung</strong>
+                                    <p class="subtext">Beim zuständigen Gewerbeamt</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="icon">☑️</span>
+                                <div>
+                                    <strong>Finanzamt-Anmeldung</strong>
+                                    <p class="subtext">Steuernummer, USt-IdNr.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="icon">☑️</span>
+                                <div>
+                                    <strong>IHK/HWK-Anmeldung</strong>
+                                    <p class="subtext">Pflichtmitgliedschaft</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="icon">☑️</span>
+                                <div>
+                                    <strong>Handelsregister</strong>
+                                    <p class="subtext">Bei Kaufleuten erforderlich</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <span class="badge badge-green">Pflicht</span>
+                    </div>
+                </div>
+
+                <!-- Sachliche Voraussetzungen -->
+                <div class="pillar">
+                    <div class="pillar-card orange">
+                        <div class="pillar-icon">🏢</div>
+                        <h3>Sachliche Voraussetzungen</h3>
+                        <ul class="check-list">
+                            <li>
+                                <span class="icon">💰</span>
+                                <div>
+                                    <strong>Startkapital/Finanzierung</strong>
+                                    <p class="subtext">Eigenkapital, Kredite, Fördermittel</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="icon">🏪</span>
+                                <div>
+                                    <strong>Betriebsstätte</strong>
+                                    <p class="subtext">Büro, Werkstatt, Laden</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="icon">🔧</span>
+                                <div>
+                                    <strong>Betriebsmittel & Waren</strong>
+                                    <p class="subtext">Maschinen, Werkzeuge, Warenbestand</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="example-box" style="margin-top: 1rem;">
+                            <span>💡</span>
+                            <span>Tipp: Erstellen Sie einen Businessplan!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interaktive Checkliste -->
+            <div class="checklist-interactive">
+                <h4>📋 Ihre persönliche Checkliste</h4>
+                <p>Haken Sie ab, was Sie bereits erfüllt haben:</p>
+                <div class="checklist-items">
+                    <label class="checklist-item">
+                        <input type="checkbox" data-item="1"> Fachliche Qualifikation vorhanden
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" data-item="2"> Kaufmännische Grundkenntnisse
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" data-item="3"> Businessplan erstellt
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" data-item="4"> Finanzierung geklärt
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" data-item="5"> Betriebsstätte gefunden
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" data-item="6"> Gewerbeanmeldung erledigt
+                    </label>
+                </div>
+                <div class="checklist-progress">
+                    <div class="checklist-progress-bar" style="width: 0%"></div>
+                </div>
+                <p class="progress-text" style="text-align: center; margin-top: 0.5rem; color: var(--text-light);">
+                    <span id="checkProgress">0</span> von 6 Voraussetzungen erfüllt
+                </p>
+            </div>
+        </section>
+
+        <!-- SEKTION 2: KAUFMANNSARTEN -->
+        <section id="kaufmannsarten">
+            <div class="section-header">
+                <div class="section-icon">👔</div>
+                <h2>Die Kaufmannsarten</h2>
+                <p class="section-subtitle">nach dem Handelsgesetzbuch (HGB)</p>
+            </div>
+
+            <div class="merchant-cards">
+                <!-- Istkaufmann -->
+                <div class="merchant-card">
+                    <div class="merchant-header" onclick="toggleMerchant(this)">
+                        <div class="merchant-header-left">
+                            <div class="card-icon blue">👤</div>
+                            <div>
+                                <h3>Istkaufmann</h3>
+                                <span class="badge badge-primary">§ 1 HGB</span>
+                                <span class="badge" style="background: #e2e8f0;">Kraft Gesetzes</span>
+                            </div>
+                        </div>
+                        <button class="expand-btn" aria-label="Mehr anzeigen">▼</button>
+                    </div>
+                    <div class="merchant-content">
+                        <div class="definition-box">
+                            „Wer ein Handelsgewerbe betreibt, das nach Art oder Umfang einen in kaufmännischer Weise 
+                            eingerichteten Geschäftsbetrieb erfordert."
+                        </div>
+                        <h4>Kriterien für einen kaufmännischen Geschäftsbetrieb:</h4>
+                        <div class="criteria-grid">
+                            <div class="criteria-item">
+                                <div class="icon">📈</div>
+                                <div>Umsatz > 250.000 €/Jahr</div>
+                            </div>
+                            <div class="criteria-item">
+                                <div class="icon">👥</div>
+                                <div>Mehr als 5 Mitarbeiter</div>
+                            </div>
+                            <div class="criteria-item">
+                                <div class="icon">📦</div>
+                                <div>Vielfältiges Sortiment</div>
+                            </div>
+                            <div class="criteria-item">
+                                <div class="icon">🏪</div>
+                                <div>Mehrere Standorte</div>
+                            </div>
+                            <div class="criteria-item">
+                                <div class="icon">💳</div>
+                                <div>Kreditgeschäfte</div>
+                            </div>
+                            <div class="criteria-item">
+                                <div class="icon">📋</div>
+                                <div>Komplexe Buchführung</div>
+                            </div>
+                        </div>
+                        <div class="example-box">
+                            <span>💼</span>
+                            <strong>Beispiele:</strong> Großhändler, Fabrikanten, große Einzelhändler
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kannkaufmann -->
+                <div class="merchant-card light-blue">
+                    <div class="merchant-header" onclick="toggleMerchant(this)">
+                        <div class="merchant-header-left">
+                            <div class="card-icon blue">🤝</div>
+                            <div>
+                                <h3>Kannkaufmann</h3>
+                                <span class="badge badge-primary">§ 2 HGB</span>
+                                <span class="badge" style="background: #e2e8f0;">Freiwillige Eintragung</span>
+                            </div>
+                        </div>
+                        <button class="expand-btn" aria-label="Mehr anzeigen">▼</button>
+                    </div>
+                    <div class="merchant-content">
+                        <div class="definition-box">
+                            „Kleingewerbetreibende, die sich freiwillig ins Handelsregister eintragen lassen."
+                        </div>
+                        <div style="text-align: center; margin: 1.5rem 0;">
+                            <span style="font-size: 1.25rem;">Kleingewerbe → HR-Eintragung → Kaufmann</span>
+                        </div>
+                        <h4>Vor- und Nachteile:</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>✅ Vorteile</th>
+                                        <th>❌ Nachteile</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Firma führen (Unternehmensname)</td>
+                                        <td>Buchführungspflicht</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mehr Seriosität im Geschäftsverkehr</td>
+                                        <td>Strengere handelsrechtliche Regeln</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Prokura erteilen möglich</td>
+                                        <td>Höhere Kosten</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="example-box">
+                            <span>💼</span>
+                            <strong>Beispiele:</strong> Kleiner Handwerksbetrieb, Kiosk
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formkaufmann -->
+                <div class="merchant-card green">
+                    <div class="merchant-header" onclick="toggleMerchant(this)">
+                        <div class="merchant-header-left">
+                            <div class="card-icon green">🏛️</div>
+                            <div>
+                                <h3>Formkaufmann</h3>
+                                <span class="badge badge-green">§ 6 HGB</span>
+                                <span class="badge" style="background: #e2e8f0;">Kraft Rechtsform</span>
+                            </div>
+                        </div>
+                        <button class="expand-btn" aria-label="Mehr anzeigen">▼</button>
+                    </div>
+                    <div class="merchant-content">
+                        <div class="definition-box">
+                            „Handelsgesellschaften sind Kaufleute kraft ihrer Rechtsform – unabhängig von der Tätigkeit."
+                        </div>
+                        <h4>Betroffene Rechtsformen:</h4>
+                        <div class="criteria-grid">
+                            <div class="criteria-item">
+                                <div class="icon">🏢</div>
+                                <div>GmbH</div>
+                            </div>
+                            <div class="criteria-item">
+                                <div class="icon">📈</div>
+                                <div>AG</div>
+                            </div>
+                            <div class="criteria-item">
+                                <div class="icon">🔀</div>
+                                <div>KGaA</div>
+                            </div>
+                            <div class="criteria-item">
+                                <div class="icon">🤝</div>
+                                <div>eG (Genossenschaft)</div>
+                            </div>
+                        </div>
+                        <div class="memo-box" style="background: #f0fff4;">
+                            <p>⚠️ Unabhängig von Größe, Umsatz oder Tätigkeit!</p>
+                        </div>
+                        <div class="example-box" style="margin-top: 1rem;">
+                            <span>💼</span>
+                            <strong>Beispiel:</strong> Jede GmbH, auch die „Ein-Mann-GmbH"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fiktivkaufmann -->
+                <div class="merchant-card orange">
+                    <div class="merchant-header" onclick="toggleMerchant(this)">
+                        <div class="merchant-header-left">
+                            <div class="card-icon orange">🛡️</div>
+                            <div>
+                                <h3>Fiktivkaufmann</h3>
+                                <span class="badge badge-orange">§ 5 HGB</span>
+                                <span class="badge" style="background: #e2e8f0;">Kraft Eintragung</span>
+                            </div>
+                        </div>
+                        <button class="expand-btn" aria-label="Mehr anzeigen">▼</button>
+                    </div>
+                    <div class="merchant-content">
+                        <div class="definition-box">
+                            „Wer im Handelsregister eingetragen ist, gilt als Kaufmann – auch wenn die Voraussetzungen 
+                            eigentlich nicht vorliegen."
+                        </div>
+                        <h4>Zweck:</h4>
+                        <p>Vertrauensschutz für Geschäftspartner („Öffentlicher Glaube des Handelsregisters")</p>
+                        <div class="memo-box" style="background: #fffaf0; margin-top: 1rem;">
+                            <p>⚠️ Achtung: Gilt auch für fehlerhafte Eintragungen!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vergleichstabelle -->
+            <div class="table-container" style="margin-top: 2rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kaufmannsart</th>
+                            <th>Paragraph</th>
+                            <th>Grundlage</th>
+                            <th>HR-Eintragung</th>
+                            <th>Beispiel</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Istkaufmann</strong></td>
+                            <td>§ 1 HGB</td>
+                            <td>Handelsgewerbe</td>
+                            <td>Pflicht (deklaratorisch)</td>
+                            <td>Großhändler</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kannkaufmann</strong></td>
+                            <td>§ 2 HGB</td>
+                            <td>Freiwillige Eintragung</td>
+                            <td>Freiwillig (konstitutiv)</td>
+                            <td>Kleiner Kiosk</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Formkaufmann</strong></td>
+                            <td>§ 6 HGB</td>
+                            <td>Rechtsform</td>
+                            <td>Pflicht (konstitutiv)</td>
+                            <td>Jede GmbH</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fiktivkaufmann</strong></td>
+                            <td>§ 5 HGB</td>
+                            <td>HR-Eintragung</td>
+                            <td>Vorhanden</td>
+                            <td>Fehlerhafte Eintragung</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SEKTION 3: HANDELSREGISTER -->
+        <section id="handelsregister">
+            <div class="section-header">
+                <div class="section-icon">📋</div>
+                <h2>Das Handelsregister</h2>
+                <p class="section-subtitle">Aufbau, Abteilungen und Funktionen</p>
+            </div>
+
+            <div class="card" style="max-width: 800px; margin: 0 auto 2rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;">
+                <div 
